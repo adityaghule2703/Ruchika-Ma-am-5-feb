@@ -5,7 +5,7 @@ const Header = ({ onMenuClick }) => {
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const dropdownRef = useRef(null);
 
-  // Close dropdown when clicking outside
+ 
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -25,9 +25,9 @@ const Header = ({ onMenuClick }) => {
 
   return (
     <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 lg:px-8 shadow-sm">
-      {/* Left Section: Menu Button (Mobile) and Search Box */}
+   
       <div className="flex items-center gap-4">
-        {/* Mobile Menu Button */}
+     
         <button 
           onClick={onMenuClick}
           className="lg:hidden p-2 rounded-lg hover:bg-slate-100 text-slate-600"
@@ -37,7 +37,7 @@ const Header = ({ onMenuClick }) => {
           </svg>
         </button>
 
-        {/* Search Box */}
+      
         <div className="w-64 md:w-80 lg:w-96">
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -66,9 +66,9 @@ const Header = ({ onMenuClick }) => {
         </div>
       </div>
 
-      {/* Right Section: Notification & Profile */}
+   
       <div className="flex items-center space-x-3">
-        {/* Notification Bell */}
+    
         <button className="relative p-2 rounded-lg hover:bg-slate-100 text-slate-600 transition-colors">
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
@@ -76,10 +76,10 @@ const Header = ({ onMenuClick }) => {
           <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white"></span>
         </button>
 
-        {/* Divider */}
+     
         <div className="h-6 w-px bg-slate-300"></div>
 
-        {/* Profile Dropdown */}
+    
         <div className="relative" ref={dropdownRef}>
           <button 
             onClick={() => setShowProfileDropdown(!showProfileDropdown)}
@@ -102,10 +102,10 @@ const Header = ({ onMenuClick }) => {
             </svg>
           </button>
 
-          {/* Dropdown Menu */}
+        
           {showProfileDropdown && (
             <div className="absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-slate-200 py-2 z-50">
-              {/* Profile Info */}
+      
               <div className="px-4 py-3 border-b border-slate-100">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-sky-500 flex items-center justify-center text-white text-lg font-semibold">
@@ -119,7 +119,7 @@ const Header = ({ onMenuClick }) => {
                 </div>
               </div>
 
-              {/* Menu Items */}
+         
               <div className="py-2">
                 <a href="#" className="flex items-center gap-3 px-4 py-2.5 text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -147,7 +147,7 @@ const Header = ({ onMenuClick }) => {
                 </a>
               </div>
 
-              {/* Logout Button */}
+             
               <div className="border-t border-slate-100 pt-2 px-2">
                 <button 
                   onClick={handleLogout}

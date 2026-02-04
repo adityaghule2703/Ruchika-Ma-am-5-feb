@@ -1,4 +1,4 @@
-// pages/Users.jsx
+
 import React, { useState, useEffect } from 'react'
 
 const Users = () => {
@@ -13,13 +13,13 @@ const Users = () => {
     status: 'Active'
   })
 
-  // Load users from localStorage on component mount
+ 
   useEffect(() => {
     const storedUsers = localStorage.getItem('userList')
     if (storedUsers) {
       setUsers(JSON.parse(storedUsers))
     } else {
-      // Initial demo data
+    
       const initialUsers = [
         { id: 1, name: 'Alex Johnson', email: 'alex@example.com', mobile: '+91 9876543210', role: 'Admin', status: 'Active' },
         { id: 2, name: 'Sarah Miller', email: 'sarah@example.com', mobile: '+91 9876543211', role: 'Editor', status: 'Active' },
@@ -32,7 +32,7 @@ const Users = () => {
     }
   }, [])
 
-  // Save users to localStorage whenever users state changes
+
   useEffect(() => {
     if (users.length > 0) {
       localStorage.setItem('userList', JSON.stringify(users))
@@ -51,7 +51,7 @@ const Users = () => {
     e.preventDefault()
     
     if (editingUser) {
-      // Update existing user
+    
       const updatedUsers = users.map(user => 
         user.id === editingUser.id 
           ? { ...user, ...formData }
@@ -59,7 +59,7 @@ const Users = () => {
       )
       setUsers(updatedUsers)
     } else {
-      // Add new user
+   
       const newUser = {
         id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
         ...formData
@@ -112,7 +112,7 @@ const Users = () => {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
+   
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-800">Users Management</h1>
@@ -129,7 +129,7 @@ const Users = () => {
         </button>
       </div>
 
-      {/* Stats Cards */}
+   
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white rounded-lg p-5 border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between">
@@ -194,7 +194,7 @@ const Users = () => {
         </div>
       </div>
 
-      {/* Users Table */}
+   
       <div className="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <h3 className="font-semibold text-slate-800">All Users</h3>
@@ -307,7 +307,7 @@ const Users = () => {
           </table>
         </div>
 
-        {/* Table Footer */}
+      
         <div className="px-5 py-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <p className="text-sm text-slate-600">
             Showing {users.length} of {users.length} users
@@ -332,11 +332,11 @@ const Users = () => {
         </div>
       </div>
 
-      {/* Add/Edit User Modal */}
+   
       {showModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-lg w-full max-w-md">
-            {/* Modal Header */}
+         
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <h3 className="text-lg font-semibold text-slate-800">
                 {editingUser ? 'Edit User' : 'Add New User'}
@@ -351,7 +351,7 @@ const Users = () => {
               </button>
             </div>
 
-            {/* Modal Form */}
+          
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">

@@ -1,4 +1,3 @@
-// pages/Dashboard.jsx
 import React, { useState } from 'react'
 import LineChart from '../components/LineChart'
 import BarChart from '../components/BarChart'
@@ -58,14 +57,6 @@ const Dashboard = () => {
     },
   ];
 
-  const recentActivities = [
-    { user: "Alex Johnson", action: "added new user", time: "2 min ago", type: "user" },
-    { user: "Sarah Miller", action: "updated billing settings", time: "15 min ago", type: "settings" },
-    { user: "Mike Wilson", action: "completed order #2345", time: "1 hour ago", type: "order" },
-    { user: "Emma Davis", action: "uploaded monthly report", time: "2 hours ago", type: "report" },
-    { user: "John Smith", action: "created new project", time: "4 hours ago", type: "project" },
-  ];
-
   const topProducts = [
     { name: "Product A", sales: 245, revenue: "$12,450" },
     { name: "Product B", sales: 189, revenue: "$9,850" },
@@ -73,41 +64,6 @@ const Dashboard = () => {
     { name: "Product D", sales: 132, revenue: "$6,540" },
     { name: "Product E", sales: 98, revenue: "$4,920" },
   ];
-
-  const getActivityIcon = (type) => {
-    switch(type) {
-      case 'user':
-        return (
-          <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-          </svg>
-        );
-      case 'settings':
-        return (
-          <svg className="w-5 h-5 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-          </svg>
-        );
-      case 'order':
-        return (
-          <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        );
-      case 'report':
-        return (
-          <svg className="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-        );
-      default:
-        return (
-          <svg className="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-          </svg>
-        );
-    }
-  };
 
   return (
     <div className="space-y-6">
@@ -117,7 +73,7 @@ const Dashboard = () => {
           <h1 className="text-2xl font-bold text-slate-800">Dashboard Overview</h1>
           <p className="text-slate-600">Welcome back! Here's what's happening with your business today.</p>
         </div>
-        <div className="flex items-center gap-3">
+        {/* <div className="flex items-center gap-3">
           <select 
             value={selectedPeriod}
             onChange={(e) => setSelectedPeriod(e.target.value)}
@@ -128,13 +84,7 @@ const Dashboard = () => {
             <option>Last 3 months</option>
             <option>Last year</option>
           </select>
-          <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium flex items-center gap-2">
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-            </svg>
-            Generate Report
-          </button>
-        </div>
+        </div> */}
       </div>
 
       {/* Stats Cards */}
@@ -173,34 +123,26 @@ const Dashboard = () => {
 
       {/* Charts Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Revenue Chart */}
+        {/* Line Chart */}
         <div className="bg-white rounded-lg p-5 border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h3 className="font-semibold text-slate-800">Revenue Overview</h3>
-              <p className="text-sm text-slate-600 mt-1">Monthly revenue and orders trends</p>
+              <h3 className="font-semibold text-slate-800">Revenue Trends</h3>
+              <p className="text-sm text-slate-600 mt-1">Performance over time</p>
             </div>
-            <select className="text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-              <option>Last 7 days</option>
-              <option>Last 30 days</option>
-              <option>Last 3 months</option>
-            </select>
           </div>
           <div className="h-80">
             <LineChart />
           </div>
         </div>
 
-        {/* Top Products Chart */}
+        {/* Bar Chart */}
         <div className="bg-white rounded-lg p-5 border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="font-semibold text-slate-800">Top Products</h3>
-              <p className="text-sm text-slate-600 mt-1">Best selling products by revenue</p>
+              <p className="text-sm text-slate-600 mt-1">Sales performance</p>
             </div>
-            <button className="text-sm text-blue-600 hover:text-blue-700 font-medium">
-              View All
-            </button>
           </div>
           <div className="h-80">
             <BarChart />
@@ -208,55 +150,10 @@ const Dashboard = () => {
         </div>
       </div>
 
-      {/* Second Row Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Device Usage */}
-        <div className="bg-white rounded-lg p-5 border border-slate-200 shadow-sm">
-          <h3 className="font-semibold text-slate-800 mb-6">Device Usage</h3>
-          <div className="h-64">
-            <DoughnutChart />
-          </div>
-        </div>
-
-        {/* Recent Activities */}
-        <div className="bg-white rounded-lg p-5 border border-slate-200 shadow-sm lg:col-span-2">
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="font-semibold text-slate-800">Recent Activities</h3>
-            <button className="text-sm text-blue-600 hover:text-blue-700 font-medium">
-              View All
-            </button>
-          </div>
-          <div className="space-y-4">
-            {recentActivities.map((activity, index) => (
-              <div key={index} className="flex items-center gap-4 p-3 hover:bg-slate-50 rounded-lg transition-colors">
-                <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0">
-                  {getActivityIcon(activity.type)}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm text-slate-800">
-                    <span className="font-medium">{activity.user}</span> {activity.action}
-                  </p>
-                  <p className="text-xs text-slate-500 mt-1">{activity.time}</p>
-                </div>
-                <div className={`w-2 h-2 rounded-full flex-shrink-0 ${
-                  index === 0 ? 'bg-green-500' : 
-                  index === 1 ? 'bg-blue-500' : 
-                  index === 2 ? 'bg-purple-500' : 
-                  index === 3 ? 'bg-orange-500' : 'bg-pink-500'
-                }`}></div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* Top Products Table */}
-      <div className="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+      {/* <div className="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h3 className="font-semibold text-slate-800">Top Selling Products</h3>
-          <button className="text-sm text-blue-600 hover:text-blue-700 font-medium">
-            View All Products
-          </button>
+          <h3 className="font-semibold text-slate-800">Product Performance</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full">
@@ -318,7 +215,7 @@ const Dashboard = () => {
             </tbody>
           </table>
         </div>
-      </div>
+      </div> */}
     </div>
   )
 }

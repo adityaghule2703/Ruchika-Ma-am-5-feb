@@ -1,4 +1,3 @@
-// pages/Login.jsx
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -11,7 +10,7 @@ const Login = () => {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  // Redirect if already logged in
+
   React.useEffect(() => {
     const user = localStorage.getItem('user')
     if (user) {
@@ -39,16 +38,16 @@ const Login = () => {
     setLoading(true)
     setError('')
 
-    // Simple validation
+   
     if (!formData.email || !formData.password) {
       setError('Please fill in all fields')
       setLoading(false)
       return
     }
 
-    // Simulate API call
+   
     setTimeout(() => {
-      // Demo credentials
+    
       const demoUser = {
         email: 'admin@example.com',
         password: 'admin123',
@@ -57,7 +56,7 @@ const Login = () => {
       }
 
       if (formData.email === demoUser.email && formData.password === demoUser.password) {
-        // Create user data
+     
         const userData = {
           email: demoUser.email,
           name: demoUser.name,
@@ -66,14 +65,14 @@ const Login = () => {
           token: 'demo_token_' + Date.now()
         }
 
-        // Save to localStorage
+    
         localStorage.setItem('user', JSON.stringify(userData))
         localStorage.setItem('loginTime', Date.now().toString())
 
-        // Redirect to dashboard
+       
         navigate('/', { replace: true })
       } else {
-        // Check stored users
+     
         const storedUsers = JSON.parse(localStorage.getItem('users')) || []
         const user = storedUsers.find(
           u => u.email === formData.email && u.password === formData.password
@@ -108,7 +107,7 @@ const Login = () => {
       role: 'User'
     }
     
-    // Check if test user already exists
+  
     if (!users.some(u => u.email === testUser.email)) {
       users.push(testUser)
       localStorage.setItem('users', JSON.stringify(users))
@@ -123,14 +122,44 @@ const Login = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
-      <div className="w-full max-w-[1000px] min-h-[520px] bg-white rounded-xl shadow-lg border border-slate-200 flex flex-col lg:flex-row overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50 p-4 relative overflow-hidden">
+      {/* Sharp Circles at Corners */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {/* Top Left - Large Blue Circle */}
+        <div className="absolute -top-32 -left-32 w-96 h-96 bg-blue-100 rounded-full border-4 border-blue-200/30"></div>
+        <div className="absolute -top-24 -left-24 w-80 h-80 bg-blue-200/40 rounded-full border-4 border-blue-300/20"></div>
+        
+        {/* Top Right - Medium Purple Circle */}
+        <div className="absolute -top-28 -right-28 w-80 h-80 bg-purple-100 rounded-full border-4 border-purple-200/30"></div>
+        <div className="absolute -top-20 -right-20 w-64 h-64 bg-purple-200/40 rounded-full border-4 border-purple-300/20"></div>
+        
+        {/* Bottom Left - Medium Cyan Circle */}
+        <div className="absolute -bottom-32 -left-32 w-80 h-80 bg-cyan-100 rounded-full border-4 border-cyan-200/30"></div>
+        <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-cyan-200/40 rounded-full border-4 border-cyan-300/20"></div>
+        
+        {/* Bottom Right - Large Indigo Circle */}
+        <div className="absolute -bottom-36 -right-36 w-96 h-96 bg-indigo-100 rounded-full border-4 border-indigo-200/30"></div>
+        <div className="absolute -bottom-28 -right-28 w-80 h-80 bg-indigo-200/40 rounded-full border-4 border-indigo-300/20"></div>
+        
+        {/* Center Right - Small Circle */}
+        <div className="absolute top-1/3 -right-16 w-56 h-56 bg-blue-50 rounded-full border-4 border-blue-100/30"></div>
+        
+        {/* Center Left - Small Circle */}
+        <div className="absolute bottom-1/3 -left-16 w-56 h-56 bg-indigo-50 rounded-full border-4 border-indigo-100/30"></div>
+        
+        {/* Center Top - Tiny Circle */}
+        <div className="absolute top-1/4 left-1/4 w-40 h-40 bg-purple-50 rounded-full border-4 border-purple-100/30"></div>
+        
+        {/* Center Bottom - Tiny Circle */}
+        <div className="absolute bottom-1/4 right-1/4 w-40 h-40 bg-cyan-50 rounded-full border-4 border-cyan-100/30"></div>
+      </div>
 
-        {/* LEFT PANEL */}
+      <div className="w-full max-w-[1000px] min-h-[520px] bg-white rounded-xl shadow-xl border border-slate-200 flex flex-col lg:flex-row overflow-hidden relative z-10">
+
+       
         <div className="lg:w-1/2 relative bg-gradient-to-br from-blue-600 to-blue-700 text-white p-8 lg:p-10 flex flex-col justify-center">
           <div className="mb-8">
             <h1 className="text-2xl lg:text-3xl font-bold mb-2">Welcome Back</h1>
-            <h2 className="text-lg lg:text-xl font-semibold mb-6">Admin Dashboard</h2>
             <p className="text-sm lg:text-base opacity-90 leading-relaxed">
               Sign in to access your dashboard and manage users, view analytics, 
               and handle business operations efficiently.
@@ -166,12 +195,12 @@ const Login = () => {
             </div>
           </div>
 
-          {/* Decorative circles */}
-          <div className="absolute w-32 h-32 bg-blue-500/30 rounded-full bottom-6 left-6 hidden lg:block"></div>
-          <div className="absolute w-20 h-20 bg-blue-400/30 rounded-full bottom-28 left-36 hidden lg:block"></div>
+          {/* Sharp circles inside blue panel */}
+          <div className="absolute w-32 h-32 bg-blue-500/20 rounded-full border-2 border-blue-400/30 bottom-6 left-6 hidden lg:block"></div>
+          <div className="absolute w-20 h-20 bg-blue-400/20 rounded-full border-2 border-blue-300/30 bottom-28 left-36 hidden lg:block"></div>
         </div>
 
-        {/* RIGHT PANEL */}
+    
         <div className="lg:w-1/2 p-8 lg:p-10 flex flex-col justify-center">
           <div className="w-full max-w-md mx-auto">
             <div className="mb-8">
@@ -186,13 +215,7 @@ const Login = () => {
                 </div>
               )}
 
-              <div className="bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded text-sm">
-                <p className="font-medium mb-1">Demo Credentials:</p>
-                <p>Email: admin@example.com</p>
-                <p>Password: admin123</p>
-              </div>
-
-              {/* Email */}
+              {/* Email Input */}
               <div>
                 <input
                   type="email"
@@ -206,7 +229,7 @@ const Login = () => {
                 />
               </div>
 
-              {/* Password */}
+              {/* Password Input */}
               <div>
                 <input
                   type="password"
@@ -220,7 +243,7 @@ const Login = () => {
                 />
               </div>
 
-              {/* Remember & Forgot */}
+              {/* Remember me & Forgot Password */}
               <div className="flex justify-between items-center text-sm">
                 <label className="flex items-center gap-2 text-slate-600">
                   <input 
@@ -237,7 +260,7 @@ const Login = () => {
                 </button>
               </div>
 
-              {/* Sign In Button */}
+              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={loading}
@@ -257,16 +280,6 @@ const Login = () => {
                 )}
               </button>
             </form>
-
-            <div className="mt-6">
-              <button
-                type="button"
-                onClick={createTestAccount}
-                className="w-full py-3 rounded-lg font-medium text-blue-600 hover:text-blue-700 hover:bg-blue-50 border border-blue-200 transition-colors"
-              >
-                Create Test Account
-              </button>
-            </div>
 
             <div className="mt-8 pt-6 border-t border-slate-200">
               <p className="text-center text-sm text-slate-500">
